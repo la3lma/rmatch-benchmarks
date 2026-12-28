@@ -1,0 +1,7 @@
+revision.txt export-subst
+cases.json text eol=lf
+runtimes.json text eol=lf
+**/*.cs text eol=lf
+**/*.csproj text eol=lf
+**/packages.lock.json text eol=lf
+feed/*.nupkg binary

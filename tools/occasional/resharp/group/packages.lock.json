@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "FSharp.Core": {
+        "type": "Direct",
+        "requested": "[10.1.400, 10.1.400]",
+        "resolved": "10.1.400",
+        "contentHash": "MD9s9ykTNhNMoUfp7yfSZY/NlKHZGHLiePoHaPVMEHLIHhJnThuca+pLt5HalBufKRfxmUeTIAxrrNHUFyZdDQ=="
+      },
+      "Resharp": {
+        "type": "Direct",
+        "requested": "[1.0.6, 1.0.6]",
+        "resolved": "1.0.6",
+        "contentHash": "jyvtsZwPZeGN6PW8Gqv05QGWq2qQvZsDL0RQ6ZwSVeVDe7KRL5xI02KOKtBgr3/lXvBInJRAL6A2gVazk6DyRg=="
+      }
+    }
+  }
+}
