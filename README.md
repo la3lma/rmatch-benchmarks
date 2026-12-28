@@ -1,8 +1,14 @@
 # rmatch benchmarks
 
-[**Review the RE# comparison**](tools/occasional/resharp/REVIEW.md) ·
-[See the benchmark results](https://la3lma.github.io/rmatch-performance-measurements/) ·
-[Read the rmatch API](https://github.com/la3lma/rmatch)
+**[View the published benchmark results on GitHub Pages](https://la3lma.github.io/rmatch-performance-measurements/)**
+
+[18 workloads · pure Java and opt-in JNI](https://la3lma.github.io/rmatch-performance-measurements/simd.html) ·
+[RE# runtimes and search strategies](https://la3lma.github.io/rmatch-performance-measurements/resharp.html) ·
+[221 Gitleaks rules](https://la3lma.github.io/rmatch-performance-measurements/gitleaks.html)
+
+[Review the RE# code](tools/occasional/resharp/REVIEW.md) ·
+[Read the rmatch API](https://github.com/la3lma/rmatch) ·
+[Contribute a benchmark change](CONTRIBUTING.md)
 
 This repository contains the runnable benchmark sources. It covers the 18-workload
 survey, [Gitleaks record and rule detection](gitleaks/README.md) and the separate
