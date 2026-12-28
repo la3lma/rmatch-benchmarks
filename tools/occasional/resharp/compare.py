@@ -24,6 +24,7 @@ def phases(row):
 def compare(records, baseline):
     run.reduce_records(records, run.reference())
     head = records[0]
+    casing = run.recorded_casing(head)
     if head["smoke"] or baseline not in head["runtimes"] or len(head["runtimes"]) < 2:
         raise ValueError("Need a full run containing the baseline and at least one other version")
     buckets = {}
@@ -38,7 +39,7 @@ def compare(records, baseline):
             before = [row[phase] for row in parent]
             after = [row[phase] for row in values]
             change = [100 * (b / a - 1) for a, b in zip(before, after, strict=True)]
-            yield dict(host=head["host"], workload=name, phase=phase,
+            yield dict(host=head["host"], workload=name, phase=phase, casing=casing,
                        resharp_version=head["resharp_version"], baseline_dotnet=baseline,
                        candidate_dotnet=version, blocks=len(change),
                        baseline_us=median(before) / 1000, candidate_us=median(after) / 1000,

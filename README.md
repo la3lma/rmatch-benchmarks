@@ -73,9 +73,13 @@ It never executes the bottle. An existing exact package may be supplied with
 python3 -B tools/occasional/resharp/fsharp.py --fetch
 runner=tools/occasional/resharp/run.py
 python3 -B "$runner" prepare --fetch --install-sdk --resharp 1.0.6 --runtime 10.0.11
-python3 -B "$runner" run --resharp 1.0.6 --runtime 10.0.11 --out results/resharp-1.0.6-net-10.0.11
+python3 -B "$runner" run --resharp 1.0.6 --runtime 10.0.11 --casing single --out results/resharp-1.0.6-net-10.0.11
 python3 -B "$runner" verify --out results/resharp-1.0.6-net-10.0.11
 ```
+
+The historical survey uses `--casing single`. To run the same 18 workloads
+with the combined search for sherlock-casing, use [`--casing union`](tools/occasional/resharp/REVIEW.md#use-the-union-in-the-18-workload-survey)
+and a new output path.
 
 For a three-way rotation of **RE2/J 1.8** on both JDKs and **RE# 1.0.6**
 on .NET 10.0.11, first export `JAVA21` and `JAVA27` pointing to the absolute

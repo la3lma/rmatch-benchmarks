@@ -19,7 +19,9 @@ else:
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-SCHEDULE = "resharp-18-v2"
+HISTORICAL = "resharp-18-v2"
+SCHEDULE = "resharp-18-v3"
+CASING = ("single", "union")
 SCANS = 12
 METRICS = ("patterns", "hits", "spans", "units", "registration_ns", "times_ns")
 COLUMNS = ("host", "workload", "engine", "resharp_version", "dotnet_version", "reference_us", "processes", "reference_date")
@@ -36,7 +38,11 @@ def reference():
     return json.loads(path.read_bytes())
 
 
-def route(name):
+def route(name, casing="single"):
+    if casing not in CASING:
+        raise ValueError("Unknown sherlock-casing strategy")
+    if name == "sherlock-casing":
+        return "driver", casing
     if name.startswith("wuthering-"):
         return "group", "batchfast"
     if name == "rust-structure-full":
@@ -44,7 +50,7 @@ def route(name):
     return "driver", "single"
 
 
-def schedule(smoke, versions):
+def schedule(smoke, versions, casing="single"):
     if (not versions or any(v not in build.RUNTIMES for v in versions)
             or len(versions) != len(set(versions))):
         raise ValueError("Expected different pinned runtime versions")
@@ -55,7 +61,7 @@ def schedule(smoke, versions):
             i = (offset + block // 2) % len(versions)
             rotation = versions[i:] + versions[:i]
             for version in (rotation[::-1] if block % 2 else rotation):
-                yield name, block, *route(name), version
+                yield name, block, *route(name, casing), version
 
 
 def check(row, spec):
@@ -92,16 +98,17 @@ def invoke(cmd, folder, work, name, mode, spec, version):
     return {**{key: row[key] for key in METRICS}, "us": check(row, spec)}
 
 
-def run(work, out, smoke, versions):
+def run(work, out, smoke, versions, casing):
     reference()
     specs = fixtures.verify(work / "workdata")
     commands = {v: build.runtime(work, v) for v in versions}
     binaries = build.binaries(work)
     if {**build.source_identity(), "binaries": binaries} != json.loads((work / "binaries.json").read_bytes()):
         raise ValueError("Changed adapter files. Prepare again.")
-    jobs = list(schedule(smoke, versions))
+    jobs = list(schedule(smoke, versions, casing))
     machine = build.host()
-    head = dict(kind="meta", schedule=SCHEDULE, smoke=smoke, processes=len(jobs),
+    print(f"{SCHEDULE} sherlock-casing={casing}", flush=True)
+    head = dict(kind="meta", schedule=SCHEDULE, casing=casing, smoke=smoke, processes=len(jobs),
                 host=machine, os=platform.release(), arch=platform.machine(), started_utc=utc(),
                 sdk=build.SDK, runtimes=versions, engine="resharp", resharp_version=build.ENGINE,
                 index_sha256=fixtures.INDEX_SHA256, binaries=binaries, **provenance())
@@ -112,7 +119,7 @@ def run(work, out, smoke, versions):
         emit(head)
         for name, block, folder, mode, version in jobs:
             if block == 0:
-                print(utc(), machine, name, folder, "RE#", build.ENGINE, ".NET", version, flush=True)
+                print(utc(), machine, name, folder, mode, "RE#", build.ENGINE, ".NET", version, flush=True)
             start = utc()
             before = time.monotonic_ns()
             row = invoke(commands[version], folder, work, name, mode, specs[name], version)
@@ -124,13 +131,23 @@ def run(work, out, smoke, versions):
     save_summary(out)
 
 
+def recorded_casing(head):
+    # v2 had a single fixed route and no selector. Never infer a v3 choice.
+    if head["schedule"] == HISTORICAL and "casing" not in head:
+        return "single"
+    if head["schedule"] == SCHEDULE and head.get("casing") in CASING:
+        return head["casing"]
+    raise ValueError("Wrong schedule or missing sherlock-casing strategy")
+
+
 def reduce_records(records, specs):
     head, *trials, end = records
     smoke = head["smoke"]
-    if type(smoke) is not bool or head["schedule"] != SCHEDULE or head["kind"] != "meta":
+    if type(smoke) is not bool or head["kind"] != "meta":
         raise ValueError("Wrong schedule")
     versions = head["runtimes"]
-    jobs = list(schedule(smoke, versions))
+    casing = recorded_casing(head)
+    jobs = list(schedule(smoke, versions, casing))
     if (head["host"] not in ("apple", "linux") or head["index_sha256"] != fixtures.INDEX_SHA256
             or head["engine"] != "resharp" or head["resharp_version"] != build.ENGINE
             or head["sdk"] != build.SDK
@@ -157,7 +174,8 @@ def reduce_records(records, specs):
             raise ValueError("Inconsistent recorded time")
         samples.setdefault((name, row["dotnet_version"]), []).append(us)
     day = datetime.fromisoformat(head["started_utc"]).date().isoformat()
-    return [(head["host"], name, "resharp", build.ENGINE, version, median(times), len(times), day)
+    suffix = () if head["schedule"] == HISTORICAL else (casing,)
+    return [(head["host"], name, "resharp", build.ENGINE, version, median(times), len(times), day, *suffix)
             for (name, version), times in sorted(samples.items())]
 
 
@@ -165,18 +183,20 @@ def save_summary(out, verify_only=False):
     with (out / "raw.jsonl").open(encoding="utf-8") as stream:
         records = list(map(json.loads, stream))
     rows = reduce_records(records, reference())
+    columns = COLUMNS if records[0]["schedule"] == HISTORICAL else (*COLUMNS, "casing")
     # A smoke run cannot accidentally replace a full reference table.
     dest = out / ("smoke.csv" if records[0]["smoke"] else "refs.csv")
     if verify_only:
         with dest.open(newline="", encoding="utf-8") as stream:
-            if list(csv.reader(stream)) != [list(COLUMNS), *[list(map(str, row)) for row in rows]]:
+            if list(csv.reader(stream)) != [list(columns), *[list(map(str, row)) for row in rows]]:
                 raise ValueError("Summary differs from verified records")
     else:
         with dest.open("x", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream, lineterminator="\n")
-            writer.writerow(COLUMNS)
+            writer.writerow(columns)
             writer.writerows(rows)
-    print(f"Verified {len(rows)} workload/runtime combinations, {len(records)-2} processes, {dest}")
+    print(f"Verified {len(rows)} workload/runtime combinations, {len(records)-2} processes, "
+          f"sherlock-casing={recorded_casing(records[0])}, {dest}")
 
 
 def main():
@@ -187,6 +207,8 @@ def main():
     setup.add_argument("--fetch", action="store_true", help="Download missing public fixture sources")
     setup.add_argument("--install-sdk", action="store_true", help="Install verified SDK in a new work/sdk")
     bench = sub.add_parser("run", help="Run the standalone reference lane offline")
+    bench.add_argument("--casing", choices=CASING, default="single",
+                       help="Strategy for sherlock-casing only (default: single, the historical reference)")
     bench.add_argument("--smoke", action="store_true", help="Run just one fresh process per workload")
     verify = sub.add_parser("verify", help="Recompute and check saved results offline using Python alone")
     for command in (setup, bench):
@@ -211,7 +233,7 @@ def main():
         for version in args.runtime:
             build.runtime(work, version, fetch=True)
     else:
-        run(args.work.resolve(), args.out, args.smoke, args.runtime)
+        run(args.work.resolve(), args.out, args.smoke, args.runtime, args.casing)
 
 
 if __name__ == "__main__":
