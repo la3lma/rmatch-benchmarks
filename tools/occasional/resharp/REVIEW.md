@@ -10,6 +10,15 @@ or [open an issue](https://github.com/la3lma/rmatch-benchmarks/issues).
 [Workload definitions and expected answers](cases.json) ·
 [Timing and selection](run.py) · [Paired analysis](compare.py)
 
+## Which path should we use?
+
+For repeated scans, use `--casing union` for the guarded Sherlock case.
+In the [paired comparison](https://la3lma.github.io/rmatch-performance-measurements/resharp.html)
+it reduced the time for scans 4–12 in all 96 pairs across two hosts and four
+.NET runtimes. On the AMD machine with .NET 11.0.1, the first scan took
+61% longer and registration plus 12 scans took 3% longer. Please tell us if
+another strategy can improve either phase while preserving the same results.
+
 ## Where to look first
 
 | Cases | Measured strategy | Question for reviewers |
@@ -18,11 +27,10 @@ or [open an issue](https://github.com/la3lma/rmatch-benchmarks/issues).
 | [rust-structure-full](overlap/Program.cs) | For each reported match, call `LongestEnd` on the full suffix at every interior start skipped by the iterator. This is specific to the nonempty, assertion-free patterns here. | Can we ask RE# for overlapping starts directly, including matches that extend beyond the previous end? |
 | [Wuthering 1k and 10k](group/Program.cs) | Combine compatible literals in groups of at most 128. Reject containment and suffix/prefix overlap within a group. Charge grouping to registration and matched-text lookup to scanning. | Can we recover IDs more cheaply or choose a better grouping strategy? |
 
-**A concrete example is sherlock-casing.** The reported strategy scans the
-32 spellings of SHERL separately. The same driver has a guarded `union`
-alternative for those disjoint spellings. Try both commands below on the
-same inputs. A useful PR would explain when a combined search is safe and
-show the same span digest. Keep the historical route available for comparison.
+**A concrete example is sherlock-casing.** The historical `single` strategy
+scans the 32 spellings of SHERL separately. The same driver can combine the
+disjoint spellings in one guarded `union` search and recover each rule ID.
+Both paths must reproduce all 102 spans.
 
 ## Reproduce the reference
 
@@ -35,9 +43,29 @@ in a clean clone. The build uses SDK 10.0.400, target net10.0 and FSharp.Core
 r=tools/occasional/resharp
 python3 -B "$r/fsharp.py" --fetch
 python3 -B "$r/run.py" prepare --fetch --install-sdk --resharp 1.0.6 --runtime 10.0.11
-python3 -B "$r/run.py" run --resharp 1.0.6 --runtime 10.0.11 --out results/resharp-1.0.6-net-10.0.11
+python3 -B "$r/run.py" run --resharp 1.0.6 --runtime 10.0.11 --casing single --out results/resharp-1.0.6-net-10.0.11
 python3 -B "$r/run.py" verify --out results/resharp-1.0.6-net-10.0.11
 ```
+
+## Use the union in the 18-workload survey
+
+After the same preparation, select `--casing union` on the standalone runner.
+It changes only sherlock-casing. The other 17 workloads, trial order and
+correctness checks are unchanged.
+
+```sh
+r=tools/occasional/resharp
+python3 -B "$r/run.py" run --resharp 1.0.6 --runtime 10.0.11 --casing union --out results/resharp-1.0.6-net-10.0.11-union
+python3 -B "$r/run.py" verify --out results/resharp-1.0.6-net-10.0.11-union
+```
+
+Omitting `--casing` retains `single`. New runs print the selection and record
+it in the `resharp-18-v3` header and the CSV `casing` column. This column
+identifies the survey strategy. Each raw trial records its actual driver
+and mode. Verification derives the expected routes from the header and
+rejects mismatches. Earlier `resharp-18-v2` files retain their original
+CSV schema and verify only with the historical single route.
+The separate managed engine rotation still uses `single`.
 
 To inspect just the two casing paths after preparation, run the following.
 This diagnostic executes one fresh process per mode. A timing claim calls
