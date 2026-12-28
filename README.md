@@ -10,7 +10,15 @@ survey, [Gitleaks record and rule detection](gitleaks/README.md) and the separat
 Apple Silicon and Linux x86-64. New observations belong in a fresh local directory.
 Keep the source revision, input hashes and runtime versions with each result.
 
+[Contributions and review](CONTRIBUTING.md) are welcome. In particular, we want
+idiomatic uses of each engine that preserve the result contract. See the
+[paired Sherlock casing comparison](tools/occasional/resharp/REVIEW.md#compare-the-two-strategies-in-12-paired-blocks).
+
 ## Start with one workload
+
+On Apple Silicon, check that `python3 -c 'import platform; print(platform.machine())'`
+prints `arm64`. Use a native Python or `arch -arm64 python3` on a universal
+installation. The native schedule checks the host architecture.
 
 Use Python 3.11+, Git, curl and a JDK 21 or newer. Run these commands from the
 repository root. The offline checks are independent of downloads and Java.
