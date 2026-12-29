@@ -26,7 +26,7 @@ or [suggest an API in an issue](https://github.com/la3lma/rmatch-benchmarks/issu
 
 ## Start with one workload
 
-On Apple Silicon, check that `python3 -c 'import platform; print(platform.machine())'`
+On Apple Silicon, use an ARM64 shell and JDK. Check that `python3 -c 'import platform; print(platform.machine())'`
 prints `arm64`. Use a native Python or `arch -arm64 python3` on a universal
 installation. The native schedule checks the host architecture.
 
@@ -140,7 +140,7 @@ from rmatch. Compare their medians without claiming paired wins across sessions.
 
 ## Native and opt-in JNI comparisons
 
-For RC2, build the six optional JNI libraries from the [same tagged source](https://github.com/la3lma/rmatch/tree/rmatch-3.0.0-RC2)
+For RC2, build the six optional JNI modules from the [same tagged source](https://github.com/la3lma/rmatch/tree/rmatch-3.0.0-RC2)
 as the published JAR. First check out the source and verify the commit.
 
 ```sh
