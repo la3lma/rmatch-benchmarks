@@ -6,7 +6,6 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
-import urllib.request
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = "324756cefe703d3a0c582ce42dc149a69cadd8a9"
@@ -68,8 +67,10 @@ def prepare(dest, archive=None, baseline=False):
                 data = subprocess.check_output(["git", "-C", str(archive), "cat-file", "blob",
                                                 ARCHIVE + ":benchmarks/" + path])
             else:
-                with urllib.request.urlopen(ORIGIN + path, timeout=90) as response:
-                    data = response.read()
+                data = subprocess.check_output([
+                    "curl", "-q", "--proto", "=https", "--proto-redir", "=https",
+                    "--max-time", "90", "--retry", "2", "-fsSL", ORIGIN + path,
+                ])
             if sha(data) != pins["sources"][path]["artifact" if archive else "upstream"]:
                 raise ValueError("Input changed " + path)
             cache[path] = data

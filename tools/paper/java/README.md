@@ -42,8 +42,19 @@ so the caller can check exact results even when two totals agree.
 The adapter preserves UTF-8 input and pattern line endings and uses RC2's
 `(?i)` prefix for case-insensitive matching. It rejects Unicode word
 boundaries, Unicode shorthand classes and property escapes that RC2 cannot
-represent. RC2 dot matches line feeds. For the two simplified Cloudflare
-cases only, if the input contains LF and the expression is exactly
-`.*.*=.*`, the adapter replaces each dot with a negated class containing
-an actual LF. This preserves the trailing newline in the long fixture
-without counting it as part of the match.
+represent.
+
+RC2 always treats anchors as multiline and lets a dot match LF. To match
+the fixtures' intended line boundaries, the adapter applies three narrow
+translations before registration. Each replacement uses a negated class
+containing an actual LF.
+
+* In the two simplified Cloudflare cases, replace the dots in `.*.*=.*`
+  when the input contains LF.
+* In the two Monster context cases, replace the dot in `.{0,50}`.
+* In the long-match cases with a leading `(?m)`, remove that flag and
+  replace each unescaped dot.
+
+These are adaptations for fixed inputs. Replaying the resulting spans
+checks the answer on each input. It cannot prove that the expressions
+would agree on all other inputs.

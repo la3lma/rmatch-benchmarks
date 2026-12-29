@@ -3,12 +3,21 @@
 **[3.0.0-RC2 on Apple and AMD](https://la3lma.github.io/rmatch-performance-measurements/rc2.html)** ·
 [The benchmark story](https://la3lma.github.io/rmatch-performance-measurements/story.html) ·
 [221 Gitleaks rules](https://la3lma.github.io/rmatch-performance-measurements/rc2.html#gitleaks) ·
+[RE# paper cases](https://la3lma.github.io/rmatch-performance-measurements/paper.html) ·
 [All reports](https://la3lma.github.io/rmatch-performance-measurements/)
 
 Can you make your engine faster while returning the same matches?
 [Run one Java workload](#start-with-one-workload), [try RE# without Java](tools/occasional/resharp/REVIEW.md#reproduce-the-reference)
 or [send a pull request](CONTRIBUTING.md). We can repeat promising changes on
 both machines.
+
+## Try the RE# paper workloads
+
+[Run the separate Rebar comparison](tools/paper/README.md) on the original
+27 curated cases or add 14 selected extensions. It asks for non-overlapping
+matches and checks every span across RE#, Rust regex and rmatch. The
+[results](https://la3lma.github.io/rmatch-performance-measurements/paper.html)
+stay separate from the 18 overlapping-match workloads below.
 
 ## One search or 32?
 
