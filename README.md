@@ -140,6 +140,14 @@ from rmatch. Compare their medians without claiming paired wins across sessions.
 
 ## Native and opt-in JNI comparisons
 
+**The published RC2 comparisons use explicit factory choices.** The runner
+[maps 16 workloads to JNI routes](https://github.com/la3lma/rmatch-benchmarks/blob/739bb347eec81ef882422410083bbdc489bb8704/tools/occasional/simd/sweep.py#L16-L25).
+The [Java adapter](https://github.com/la3lma/rmatch-benchmarks/blob/739bb347eec81ef882422410083bbdc489bb8704/tools/occasional/simd/Measure.java#L38-L74)
+calls the corresponding factory and supplies its input format. Both Wuthering
+dictionaries use the pure Java result in both views. Neither the survey nor
+the separate prepared-input study uses the experimental `AcceleratedRMatch`
+selector.
+
 For RC2, build the six optional JNI modules from the [same tagged source](https://github.com/la3lma/rmatch/tree/rmatch-3.0.0-RC2)
 as the published JAR. First check out the source and verify the commit.
 
@@ -170,9 +178,10 @@ cp re2/obj/runner work/native/native-re2
 ```
 
 The native schedule inserts one RE2 process in each rotating block of Java, JNI
-and native block scanners. The two dictionaries use the ordinary Java result
-in both views. Other JNI routes check that each scan took the intended native
-path. Scans use one worker. The Java and RE2 replay checks include rule ID,
+and native block scanners. A JNI factory can fall back to Java on ineligible
+input. The [runner checks native entry](https://github.com/la3lma/rmatch-benchmarks/blob/739bb347eec81ef882422410083bbdc489bb8704/tools/occasional/simd/sweep.py#L98-L104)
+for every JNI scan, including the replay. A scan can still finish in Java.
+Scans use one worker. The Java and RE2 replay checks include rule ID,
 start and exclusive end in UTF-16 units. The block scanners verify rule IDs
 and byte endpoints. A replay sits outside the timed loop.
 
