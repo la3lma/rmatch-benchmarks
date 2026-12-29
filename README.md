@@ -1,28 +1,32 @@
 # rmatch benchmarks
 
-**[View the published benchmark results on GitHub Pages](https://la3lma.github.io/rmatch-performance-measurements/)**
+**[3.0.0-RC2 on Apple and AMD](https://la3lma.github.io/rmatch-performance-measurements/rc2.html)** ·
+[The benchmark story](https://la3lma.github.io/rmatch-performance-measurements/story.html) ·
+[221 Gitleaks rules](https://la3lma.github.io/rmatch-performance-measurements/rc2.html#gitleaks) ·
+[All reports](https://la3lma.github.io/rmatch-performance-measurements/)
 
-[18 workloads · pure Java and opt-in JNI](https://la3lma.github.io/rmatch-performance-measurements/simd.html) ·
-[RE# runtimes and search strategies](https://la3lma.github.io/rmatch-performance-measurements/resharp.html) ·
-[221 Gitleaks rules](https://la3lma.github.io/rmatch-performance-measurements/gitleaks.html)
+Can you make your engine faster while returning the same matches?
+[Run one Java workload](#start-with-one-workload), [try RE# without Java](tools/occasional/resharp/REVIEW.md#reproduce-the-reference)
+or [send a pull request](CONTRIBUTING.md). We can repeat promising changes on
+both machines.
 
-[Review the RE# code](tools/occasional/resharp/REVIEW.md) ·
-[Read the rmatch API](https://github.com/la3lma/rmatch) ·
-[Contribute a benchmark change](CONTRIBUTING.md)
+## One search or 32?
 
-This repository contains the runnable benchmark sources. It covers the 18-workload
-survey, [Gitleaks record and rule detection](gitleaks/README.md) and the separate
-[Matomo user-agent test](#matomo-user-agents). The published study used native
-Apple Silicon and Linux x86-64. New observations belong in a fresh local directory.
-Keep the source revision, input hashes and runtime versions with each result.
+The RC2 survey asked RE# 1.0.6 on .NET 10.0.11 to search separately for
+[32 spellings of SHERL](tools/occasional/resharp/cases.json#L266-L291).
+In a [separate experiment](https://la3lma.github.io/rmatch-performance-measurements/resharp.html#casing),
+one combined expression ran faster on scans 4–12 in all 96 pairs across
+two machines and four .NET runtimes. The first scan usually took longer.
 
-[Contributions and review](CONTRIBUTING.md) are welcome. In particular, we want
-idiomatic uses of each engine that preserve the result contract. See the
-[paired Sherlock casing comparison](tools/occasional/resharp/REVIEW.md#compare-the-two-strategies-in-12-paired-blocks).
+These spellings cannot overlap. Our [C# adapter](tools/occasional/resharp/driver/Program.cs#L21-L68)
+looks up the rule ID for each match inside the timer. Could RE# return
+the rule ID and span for each of the 102 matches more directly?
+[Try both strategies](tools/occasional/resharp/REVIEW.md#compare-the-two-strategies-in-12-paired-blocks)
+or [suggest an API in an issue](https://github.com/la3lma/rmatch-benchmarks/issues/new?title=RE%23%20sherlock-casing%20adapter).
 
 ## Start with one workload
 
-On Apple Silicon, check that `python3 -c 'import platform; print(platform.machine())'`
+On Apple Silicon, use an ARM64 shell and JDK. Check that `python3 -c 'import platform; print(platform.machine())'`
 prints `arm64`. Use a native Python or `arch -arm64 python3` on a universal
 installation. The native schedule checks the host architecture.
 
@@ -33,17 +37,25 @@ repository root. The offline checks are independent of downloads and Java.
 python3 -B tools/occasional/check.py
 ```
 
-For comparable inputs, use the pinned [rmatch revision](https://github.com/la3lma/rmatch/commit/507dd2ff5b792e07ec142a8913e5a91f10dd74af).
-This source revision includes APIs added after 3.0.0-RC1. Use Maven's wrapper with
-a JDK accepted by that revision. The published Java measurements used JDK
-21.0.13.1 and 27.0.1.1. Keep the JAR from the same revision as the JNI source.
+The [published RC2 JAR](https://central.sonatype.com/artifact/no.rmz/rmatch/3.0.0-RC2)
+runs in pure Java. Start with a fresh checkout and verify the download.
+The [RC2 study](https://github.com/la3lma/rmatch-benchmarks/tree/739bb347eec81ef882422410083bbdc489bb8704)
+used JDK 21.0.13.1 and 27.0.1.1.
 
 ```sh
 mkdir -p work results
-git clone https://github.com/la3lma/rmatch.git work/rmatch
-git -C work/rmatch checkout --detach 507dd2ff5b792e07ec142a8913e5a91f10dd74af
-(cd work/rmatch && ./mvnw -q -pl rmatch -am -DskipTests package)
-cp work/rmatch/rmatch/target/rmatch-3.0.0-SNAPSHOT.jar work/base.jar
+curl -fsSL --proto '=https' https://repo.maven.apache.org/maven2/no/rmz/rmatch/3.0.0-RC2/rmatch-3.0.0-RC2.jar -o work/base.jar
+python3 - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+if sha256(Path("work/base.jar").read_bytes()).hexdigest() != "eb2e44e70b2719abd9b7aeafa899e1996a81636dc03c7b49298397307c1758ec":
+    raise SystemExit("Unexpected RC2 JAR")
+PY
+```
+
+After verification, prepare the shared inputs and run one workload.
+
+```sh
 python3 -B tools/occasional/resharp/fixtures.py --work work/resharp --fetch
 python3 -B tools/occasional/run.py --jar work/base.jar --data work/resharp/workdata \
   --select sherlock-space --forks 1 --out results/java-check
@@ -64,6 +76,31 @@ desired sample size. Add `--re2j work/re2j.jar` for a Java-only comparison.
 This general survey is convenient for exploration. For the published block
 orders use the two separate schedules below.
 
+For [Gitleaks](gitleaks/README.md), set `RMATCH_JAR="$PWD/work/base.jar"`
+and use `revision=dbce5335fcd42032236a752f569e3e33028a62b4` in the Java example.
+RC2 used 16 processes per Java configuration and 18 per native engine on
+both hosts. The older native examples use eight on Apple, so change
+`--processes` to 18 there. The [Matomo user-agent test](#matomo-user-agents)
+is a separate study.
+
+<details>
+<summary>Reproduce the earlier survey using 507dd2ff</summary>
+
+The [earlier 18-workload survey](https://la3lma.github.io/rmatch-performance-measurements/simd.html)
+used a snapshot. In a separate checkout of this repository, use these
+commands in place of the RC2 download and the optional release checkout.
+Then prepare the same inputs and use fresh result directories.
+
+```sh
+mkdir -p work results
+git clone https://github.com/la3lma/rmatch.git work/rmatch
+git -C work/rmatch checkout --detach 507dd2ff5b792e07ec142a8913e5a91f10dd74af
+(cd work/rmatch && ./mvnw -q -pl rmatch -am -DskipTests package)
+cp work/rmatch/rmatch/target/rmatch-3.0.0-SNAPSHOT.jar work/base.jar
+```
+
+</details>
+
 ## Managed references
 
 The [RE# reviewer guide](tools/occasional/resharp/REVIEW.md) explains the exact
@@ -83,7 +120,7 @@ python3 -B "$runner" run --resharp 1.0.6 --runtime 10.0.11 --casing single --out
 python3 -B "$runner" verify --out results/resharp-1.0.6-net-10.0.11
 ```
 
-The historical survey uses `--casing single`. To run the same 18 workloads
+Both the RC2 and earlier surveys use `--casing single`. To run the same 18 workloads
 with the combined search for sherlock-casing, use [`--casing union`](tools/occasional/resharp/REVIEW.md#use-the-union-in-the-18-workload-survey)
 and a new output path.
 
@@ -102,6 +139,14 @@ This schedule uses 600 fresh processes on each machine. For setup checks use
 from rmatch. Compare their medians without claiming paired wins across sessions.
 
 ## Native and opt-in JNI comparisons
+
+For RC2, build the six optional JNI modules from the [same tagged source](https://github.com/la3lma/rmatch/tree/rmatch-3.0.0-RC2)
+as the published JAR. First check out the source and verify the commit.
+
+```sh
+git clone --depth 1 --branch rmatch-3.0.0-RC2 https://github.com/la3lma/rmatch.git work/rmatch
+test "$(git -C work/rmatch rev-parse HEAD)" = dbce5335fcd42032236a752f569e3e33028a62b4
+```
 
 Build [native RE2 2026-12-08](re2/README.md). Export both JDK homes as above.
 For Apple Silicon set `VS` to the absolute prefix of an arm64 Vectorscan 5.4.14
