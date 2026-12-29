@@ -1,0 +1,20 @@
+[package]
+name = "paper-rust"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "paper-rust"
+path = "main.rs"
+
+# Keep both versions and features from the POPL artifact. The runner itself
+# uses the lower-level meta engine, just like Rebar's rust/regex adapter.
+[dependencies]
+regex = { version = "=1.10.2", features = ["logging", "perf-dfa-full"] }
+regex-automata = "=0.4.3"
+
+[profile.release]
+debug = true
+codegen-units = 1
+lto = "fat"

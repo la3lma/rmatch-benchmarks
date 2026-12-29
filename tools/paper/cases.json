@@ -1,0 +1,761 @@
+{
+  "artifact": "324756cefe703d3a0c582ce42dc149a69cadd8a9",
+  "upstream": "11a62af1c9175654aa8bdf4135fc2912bc36c3ff",
+  "sources": {
+    "definitions/curated/01-literal.toml": {
+      "artifact": "bfc57c6d91b310d77d45f9966496c452aeb2c03f8574e1b7d0456b823bb2c7bd",
+      "upstream": "2136a28d5c5b6e48661cd4d28684906e171733b06b7256d8396bea8280c3346c"
+    },
+    "haystacks/opensubtitles/en-sampled.txt": {
+      "artifact": "0d40805f6d02c8fe02bd75945b98911891f707e8ecb939e018446858065d76ea",
+      "upstream": "0d40805f6d02c8fe02bd75945b98911891f707e8ecb939e018446858065d76ea"
+    },
+    "haystacks/opensubtitles/ru-sampled.txt": {
+      "artifact": "7ffddb21336a1bfb4a9e2df4bb77eea0305c0010a57c5d3c56e0dfead9e80a90",
+      "upstream": "7ffddb21336a1bfb4a9e2df4bb77eea0305c0010a57c5d3c56e0dfead9e80a90"
+    },
+    "haystacks/opensubtitles/zh-sampled.txt": {
+      "artifact": "f129e81928c58ecbba0ccbb63b36679355345248df057d1e9ded670d6e9c964b",
+      "upstream": "f129e81928c58ecbba0ccbb63b36679355345248df057d1e9ded670d6e9c964b"
+    },
+    "definitions/curated/02-literal-alternate.toml": {
+      "artifact": "3279c830efac04433e3cc442ab486e23b252328212162c13035fab1c1718721f",
+      "upstream": "a6e25175fa1fc77c3dd9c9c8fb0a3939a9de4d73568e963014156f28f0a30238"
+    },
+    "definitions/curated/08-words.toml": {
+      "artifact": "7c2bc6cf52f280ca69985f85b5be84167e56ade54548a534125e5ea937934c4a",
+      "upstream": "a8f5bc97277b48202f4c6d5418d853a7b9b9030b0ea83d9f871b72adf13930e7"
+    },
+    "definitions/curated/10-bounded-repeat.toml": {
+      "artifact": "c06d46e9fb72bd631281d04239153476de774b422c563f233c0d60c7ae7fa3f5",
+      "upstream": "b83071093eddf4c5729a6bb26beb58b92cb926eb6c64c693c218aae07bb870ad"
+    },
+    "haystacks/rust-src-tools-3b0d4813.txt": {
+      "artifact": "7d43cc8dfd053b083b809bd7ce7d4a074f2fd24a6b7ec38908b3966f3324fa36",
+      "upstream": "7d43cc8dfd053b083b809bd7ce7d4a074f2fd24a6b7ec38908b3966f3324fa36"
+    },
+    "definitions/curated/14-quadratic.toml": {
+      "artifact": "c0b0b67c3b0764822d903229159c9cc4ee5f123e07f6e044f3e9243b06444ef9",
+      "upstream": "370ea5415212b53b7c03137622ea92dde6b537c9d657c0d04594e73ccd747d79"
+    },
+    "definitions/curated/03-date.toml": {
+      "artifact": "3a7c4524f808b2e8347a46a6a6f410f67da6470b91690686b6bfaf9a68c4240e",
+      "upstream": "2c5005af6a19183f850fd8dcae71e54292056185d8abea3283a615ab6e19360e"
+    },
+    "regexes/wild/date.txt": {
+      "artifact": "0d223554e54ce6bfb34bbb3aa510a4a0941a3856882c64b0d971cc6b10f893bf",
+      "upstream": "0d223554e54ce6bfb34bbb3aa510a4a0941a3856882c64b0d971cc6b10f893bf"
+    },
+    "definitions/curated/12-dictionary.toml": {
+      "artifact": "bd88d0535ec2b52e237b333e32384c715aa04ccafded9c1683b0b8fe895314fe",
+      "upstream": "62b50cf4c4bc34cdce5c8526b023757539c51f37c7e85585fb769cc46a3a8faa"
+    },
+    "regexes/dictionary/english/length-15.txt": {
+      "artifact": "8e5c78a5b7db76cfd0bca99157cdb7088b379aee9aa34508de0cc9cb42c274e7",
+      "upstream": "8e5c78a5b7db76cfd0bca99157cdb7088b379aee9aa34508de0cc9cb42c274e7"
+    },
+    "haystacks/opensubtitles/en-medium.txt": {
+      "artifact": "d1da7bb695f9807deaa21306ee0c132f09d92d92c13d07219792c6765480f90c",
+      "upstream": "d1da7bb695f9807deaa21306ee0c132f09d92d92c13d07219792c6765480f90c"
+    },
+    "definitions/curated/06-cloud-flare-redos.toml": {
+      "artifact": "f7f0c79c1652509f21218e59f59af95a1e2ea34ddf3267c4ce9b8f150737752b",
+      "upstream": "0b8dd276d1da243a49311ec258f5eff1299fea0fdff4ef4bca115ccf4877f032"
+    },
+    "haystacks/cloud-flare-redos.txt": {
+      "artifact": "2950cee4e38166459d4314a6e61929d2e7b9edc32cd50f029e79ac549c783a1d",
+      "upstream": "2950cee4e38166459d4314a6e61929d2e7b9edc32cd50f029e79ac549c783a1d"
+    },
+    "definitions/resharp/01-date-dictionary.toml": {
+      "artifact": "a8ba35ef0c54721450fbed2ad59dc605c93d4fc1da26e78955d1dacf881ddeae"
+    },
+    "regexes/resharp/date-fixed.txt": {
+      "artifact": "b61f4697785e0fba5d4dde2c8a590c004db6f4b1618eca20a1761ac391a3b2ae"
+    },
+    "regexes/resharp/dictionary-fixed.txt": {
+      "artifact": "be52f3a3f4c6d5b1422c98e79e407f255b70e6e0bae0fd067bd62a7611114a40"
+    },
+    "haystacks/resharp/length-15-sorted.txt": {
+      "artifact": "be52f3a3f4c6d5b1422c98e79e407f255b70e6e0bae0fd067bd62a7611114a40"
+    },
+    "definitions/resharp/02-monster.toml": {
+      "artifact": "db171f08fd04b61d6eb32dfa3fef5fcf82ebdb63ba2916609a71b58a864f2540"
+    },
+    "haystacks/resharp/length-15-sorted-capitalized.txt": {
+      "artifact": "884edc8537e3fe6afa75772a628a259ee86cf05a819733ec26b444b41ed2e2c3"
+    },
+    "regexes/resharp/01-monster-dictionary-unicode.txt": {
+      "artifact": "a4923d74a906b21bc40b8db9e3c7ec88c59b6465ab0c4066aff04e5faad3378b"
+    },
+    "regexes/resharp/dictionary-fixed-context.txt": {
+      "artifact": "e6e546aaa60117fe6b9033e10d3808bbdaac87318a79b6d3695bff57d5841688"
+    },
+    "regexes/resharp/01-monster-dictionary-unicode-context.txt": {
+      "artifact": "f8066236a97975863123e6f8766ed860943cc893e79e89f2092ce39f6725d3f6"
+    },
+    "definitions/resharp/07-long-matches.toml": {
+      "artifact": "e8d0cf7575ce5ad1e04d46aa73cc0a23ae535cb1d53431b4e68155f229f67985"
+    },
+    "haystacks/resharp/mariomka-long.txt": {
+      "artifact": "c41781662912cdae19d7ea092f1cbd4d8231784545092f8b6fc0960ba30a451a"
+    }
+  },
+  "cases": [
+    {
+      "case": "curated/01-literal/sherlock-en",
+      "stage": 1,
+      "model": "count",
+      "bytes": 899232,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "0d40805f6d02c8fe02bd75945b98911891f707e8ecb939e018446858065d76ea",
+      "pattern_sha256": "9650c4ca45df876045a9b3ae5533247f6c38d7e563f8666f1fe5bd7a8d14fdf6",
+      "expected": {
+        "resharp": 513,
+        "rust": 513
+      }
+    },
+    {
+      "case": "curated/01-literal/sherlock-casei-en",
+      "stage": 1,
+      "model": "count",
+      "bytes": 899232,
+      "ignore_case": true,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "0d40805f6d02c8fe02bd75945b98911891f707e8ecb939e018446858065d76ea",
+      "pattern_sha256": "9650c4ca45df876045a9b3ae5533247f6c38d7e563f8666f1fe5bd7a8d14fdf6",
+      "expected": {
+        "resharp": 522,
+        "rust": 522
+      }
+    },
+    {
+      "case": "curated/01-literal/sherlock-ru",
+      "stage": 1,
+      "model": "count",
+      "bytes": 1570556,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7ffddb21336a1bfb4a9e2df4bb77eea0305c0010a57c5d3c56e0dfead9e80a90",
+      "pattern_sha256": "192672866949818d8c8ea7089c9e622801bd763489f0314c004a459c616cc9b1",
+      "expected": {
+        "resharp": 724,
+        "rust": 724
+      }
+    },
+    {
+      "case": "curated/01-literal/sherlock-casei-ru",
+      "stage": 1,
+      "model": "count",
+      "bytes": 1570556,
+      "ignore_case": true,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7ffddb21336a1bfb4a9e2df4bb77eea0305c0010a57c5d3c56e0dfead9e80a90",
+      "pattern_sha256": "192672866949818d8c8ea7089c9e622801bd763489f0314c004a459c616cc9b1",
+      "expected": {
+        "resharp": 746,
+        "rust": 746
+      }
+    },
+    {
+      "case": "curated/01-literal/sherlock-zh",
+      "stage": 1,
+      "model": "count",
+      "bytes": 813478,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "wide",
+      "supported": true,
+      "input_sha256": "f129e81928c58ecbba0ccbb63b36679355345248df057d1e9ded670d6e9c964b",
+      "pattern_sha256": "23dcb27e649f4d56b83ea5024363521f24ebfa7267d20a4fbceaeb74ed4bd511",
+      "expected": {
+        "resharp": 30,
+        "rust": 30
+      }
+    },
+    {
+      "case": "curated/02-literal-alternate/sherlock-en",
+      "stage": 1,
+      "model": "count",
+      "bytes": 899232,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "literals",
+      "supported": true,
+      "input_sha256": "0d40805f6d02c8fe02bd75945b98911891f707e8ecb939e018446858065d76ea",
+      "pattern_sha256": "a5f2d95bfe5f48f581c986aa666bf8245a0b0b138c220c38db37d6f3cb6da1c7",
+      "expected": {
+        "resharp": 714,
+        "rust": 714
+      }
+    },
+    {
+      "case": "curated/02-literal-alternate/sherlock-casei-en",
+      "stage": 1,
+      "model": "count",
+      "bytes": 899232,
+      "ignore_case": true,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "0d40805f6d02c8fe02bd75945b98911891f707e8ecb939e018446858065d76ea",
+      "pattern_sha256": "a5f2d95bfe5f48f581c986aa666bf8245a0b0b138c220c38db37d6f3cb6da1c7",
+      "expected": {
+        "resharp": 725,
+        "rust": 725
+      }
+    },
+    {
+      "case": "curated/02-literal-alternate/sherlock-ru",
+      "stage": 1,
+      "model": "count",
+      "bytes": 1570556,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7ffddb21336a1bfb4a9e2df4bb77eea0305c0010a57c5d3c56e0dfead9e80a90",
+      "pattern_sha256": "f6253d88b7e1f675f1d3dda271a882a2d77648ec57e0372230404a659b5c3098",
+      "expected": {
+        "resharp": 899,
+        "rust": 899
+      }
+    },
+    {
+      "case": "curated/02-literal-alternate/sherlock-casei-ru",
+      "stage": 1,
+      "model": "count",
+      "bytes": 1570556,
+      "ignore_case": true,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7ffddb21336a1bfb4a9e2df4bb77eea0305c0010a57c5d3c56e0dfead9e80a90",
+      "pattern_sha256": "f6253d88b7e1f675f1d3dda271a882a2d77648ec57e0372230404a659b5c3098",
+      "expected": {
+        "resharp": 971,
+        "rust": 971
+      }
+    },
+    {
+      "case": "curated/02-literal-alternate/sherlock-zh",
+      "stage": 1,
+      "model": "count",
+      "bytes": 813478,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "f129e81928c58ecbba0ccbb63b36679355345248df057d1e9ded670d6e9c964b",
+      "pattern_sha256": "0db164d354615237aa11f3edb82779e48dc5915fcaddbd7970113899960df2a7",
+      "expected": {
+        "resharp": 207,
+        "rust": 207
+      }
+    },
+    {
+      "case": "curated/08-words/all-english",
+      "stage": 2,
+      "model": "count-spans",
+      "bytes": 76401,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "f62a101b34fe6f9b6b2d4ce97c0f32aa79bf13647c936bfc8f14351e5ac39063",
+      "pattern_sha256": "6536b998fb13070805ca7fd59e6bdc8c463f0e9503a6b761a34d556867ed4433",
+      "expected": {
+        "resharp": 56601,
+        "rust": 56691
+      }
+    },
+    {
+      "case": "curated/08-words/all-russian",
+      "stage": 2,
+      "model": "count-spans",
+      "bytes": 123942,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": false,
+      "input_sha256": "e73f97aa693b6953c69575138881d35c032585aef247b91cc249b89575d42795",
+      "pattern_sha256": "a2138ed9683291a2036279ce717e47191f49bf7c349e54cf084636376ac110b8",
+      "expected": {
+        "resharp": 53960,
+        "rust": 107391
+      }
+    },
+    {
+      "case": "curated/08-words/long-english",
+      "stage": 2,
+      "model": "count-spans",
+      "bytes": 76401,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "f62a101b34fe6f9b6b2d4ce97c0f32aa79bf13647c936bfc8f14351e5ac39063",
+      "pattern_sha256": "43e1beef20241b45f4867fadfea5da981bbe3f821e5ac910635244253fa2266b",
+      "expected": {
+        "resharp": 839,
+        "rust": 839
+      }
+    },
+    {
+      "case": "curated/08-words/long-russian",
+      "stage": 2,
+      "model": "count-spans",
+      "bytes": 123942,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": false,
+      "input_sha256": "e73f97aa693b6953c69575138881d35c032585aef247b91cc249b89575d42795",
+      "pattern_sha256": "24c8159da7ebb312dabdc78a93018fe11f849fef33a9e1279342ef1c62171236",
+      "expected": {
+        "resharp": 2747,
+        "rust": 5481
+      }
+    },
+    {
+      "case": "curated/10-bounded-repeat/letters-en",
+      "stage": 2,
+      "model": "count",
+      "bytes": 151522,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "d1e3c3dbe718b359796ba78255c42c3f16e9758e7cfe9de7d4481f1ca6f0e24f",
+      "pattern_sha256": "ae26a973c37a3f8404d180e49ae5ab578f8ac016514b2ba5f0617bb3f1f5acd7",
+      "expected": {
+        "resharp": 1833,
+        "rust": 1833
+      }
+    },
+    {
+      "case": "curated/10-bounded-repeat/letters-ru",
+      "stage": 2,
+      "model": "count",
+      "bytes": 248919,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": false,
+      "input_sha256": "4d251ab79290910a4fae00934940680d6124786d45417dc05c529a1bf730a3ba",
+      "pattern_sha256": "dc6b9b787581302924c26221c0c342138cd57394b9be4b28a3d637e68c11dff2",
+      "expected": {
+        "resharp": 3475,
+        "rust": 3475
+      }
+    },
+    {
+      "case": "curated/10-bounded-repeat/context",
+      "stage": 2,
+      "model": "count",
+      "bytes": 7384531,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7d43cc8dfd053b083b809bd7ce7d4a074f2fd24a6b7ec38908b3966f3324fa36",
+      "pattern_sha256": "43a575741e98b19786d72d30957f413462dc33474be03f4c94a7bea812a2cd67",
+      "expected": {
+        "resharp": 53,
+        "rust": 53
+      }
+    },
+    {
+      "case": "curated/10-bounded-repeat/capitals",
+      "stage": 2,
+      "model": "count",
+      "bytes": 7384531,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7d43cc8dfd053b083b809bd7ce7d4a074f2fd24a6b7ec38908b3966f3324fa36",
+      "pattern_sha256": "6ea0999519edc4167494dda71e58f6e2b7a3f7de1ce0f177b6988e4a46bab9ab",
+      "expected": {
+        "resharp": 11,
+        "rust": 11
+      }
+    },
+    {
+      "case": "curated/14-quadratic/1x",
+      "stage": 3,
+      "model": "count",
+      "bytes": 100,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "d82c6aa133a0fc25b087f46ad7ed2a3042772e612e015571e61753ff55ba6da8",
+      "pattern_sha256": "3825bf5efaecbb6cfe9a2867c9124c499ff599bea5c8a23aa804239cbbd76f51",
+      "expected": {
+        "resharp": 100,
+        "rust": 100
+      }
+    },
+    {
+      "case": "curated/14-quadratic/2x",
+      "stage": 3,
+      "model": "count",
+      "bytes": 200,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "70d3bf8b0b9d83a61012f35fbf460c4207063fe31b4d6178390fe3b721cc03f7",
+      "pattern_sha256": "3825bf5efaecbb6cfe9a2867c9124c499ff599bea5c8a23aa804239cbbd76f51",
+      "expected": {
+        "resharp": 200,
+        "rust": 200
+      }
+    },
+    {
+      "case": "curated/14-quadratic/10x",
+      "stage": 3,
+      "model": "count",
+      "bytes": 1000,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "c2e686823489ced2017f6059b8b239318b6364f6dcd835d0a519105a1eadd6e4",
+      "pattern_sha256": "3825bf5efaecbb6cfe9a2867c9124c499ff599bea5c8a23aa804239cbbd76f51",
+      "expected": {
+        "resharp": 1000,
+        "rust": 1000
+      }
+    },
+    {
+      "case": "curated/03-date/ascii",
+      "stage": 4,
+      "model": "count-spans",
+      "bytes": 268796,
+      "ignore_case": true,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "e27b1bdbd4242ac5b62fc2f80205ca693298cecae7be04242c78aa96f1f1d5e9",
+      "pattern_sha256": "97cd171850089efa20adec84678649a72ccf0d75170baaff15a5219042b0e46d",
+      "expected": {
+        "resharp": 111832,
+        "rust": 111817
+      }
+    },
+    {
+      "case": "curated/03-date/unicode",
+      "stage": 4,
+      "model": "count-spans",
+      "bytes": 268796,
+      "ignore_case": true,
+      "unicode": true,
+      "jni": "java",
+      "supported": false,
+      "input_sha256": "e27b1bdbd4242ac5b62fc2f80205ca693298cecae7be04242c78aa96f1f1d5e9",
+      "pattern_sha256": "97cd171850089efa20adec84678649a72ccf0d75170baaff15a5219042b0e46d",
+      "expected": {
+        "resharp": 111832,
+        "rust": 111841
+      }
+    },
+    {
+      "case": "curated/12-dictionary/single",
+      "stage": 4,
+      "model": "count",
+      "bytes": 61436,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "d1da7bb695f9807deaa21306ee0c132f09d92d92c13d07219792c6765480f90c",
+      "pattern_sha256": "5d9b1a71b054def678d872ffbf17964a984d4a59fc9738f494dfe1a7d81412fd",
+      "expected": {
+        "resharp": 1,
+        "rust": 1
+      }
+    },
+    {
+      "case": "curated/06-cloud-flare-redos/original",
+      "stage": 4,
+      "model": "count-spans",
+      "bytes": 107,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "c1653c4a9f96c5c7c249277582699f80bb2cbeb48b65588aa0c0096dd359f6e7",
+      "pattern_sha256": "bff98abfc5d264213ac21b89ef9de4bd64837721fd81de684522cdb489bf8a4f",
+      "expected": {
+        "resharp": 107,
+        "rust": 107
+      }
+    },
+    {
+      "case": "curated/06-cloud-flare-redos/simplified-short",
+      "stage": 4,
+      "model": "count-spans",
+      "bytes": 102,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "a38bbbf062ded277b9b23452b9bc12469c637d8b023cc3c25bb4880fc7cf7bfc",
+      "pattern_sha256": "cf42fe5cc6401813225674f9f2b17ac6be29b2b4b367cf75b9a5b00cdbe1cb61",
+      "expected": {
+        "resharp": 102,
+        "rust": 102
+      }
+    },
+    {
+      "case": "curated/06-cloud-flare-redos/simplified-long",
+      "stage": 4,
+      "model": "count-spans",
+      "bytes": 10001,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "2950cee4e38166459d4314a6e61929d2e7b9edc32cd50f029e79ac549c783a1d",
+      "pattern_sha256": "cf42fe5cc6401813225674f9f2b17ac6be29b2b4b367cf75b9a5b00cdbe1cb61",
+      "expected": {
+        "resharp": 10000,
+        "rust": 10000
+      }
+    },
+    {
+      "case": "resharp/01-date-dictionary/date",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 268796,
+      "ignore_case": true,
+      "unicode": true,
+      "jni": "java",
+      "supported": false,
+      "input_sha256": "e27b1bdbd4242ac5b62fc2f80205ca693298cecae7be04242c78aa96f1f1d5e9",
+      "pattern_sha256": "a1644e311c9d63202844f2031b4cb6803b84d8591099ffce1c44f0ad2c2988e6",
+      "expected": {
+        "resharp": 110784,
+        "rust": 110800
+      }
+    },
+    {
+      "case": "resharp/01-date-dictionary/dictionary",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 44845,
+      "ignore_case": false,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "be52f3a3f4c6d5b1422c98e79e407f255b70e6e0bae0fd067bd62a7611114a40",
+      "pattern_sha256": "b5a3c9ad04b6f3764b92bd8508a1b3b7d5b0147ec83b3085e7c8133c366cd9b0",
+      "expected": {
+        "resharp": 42182,
+        "rust": 42182
+      }
+    },
+    {
+      "case": "resharp/02-monster/dictionary-case-ig",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 89690,
+      "ignore_case": true,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "884edc8537e3fe6afa75772a628a259ee86cf05a819733ec26b444b41ed2e2c3",
+      "pattern_sha256": "b5a3c9ad04b6f3764b92bd8508a1b3b7d5b0147ec83b3085e7c8133c366cd9b0",
+      "expected": {
+        "resharp": 84364,
+        "rust": 84364
+      }
+    },
+    {
+      "case": "resharp/02-monster/dictionary-unicode",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 123942,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "e73f97aa693b6953c69575138881d35c032585aef247b91cc249b89575d42795",
+      "pattern_sha256": "a4923d74a906b21bc40b8db9e3c7ec88c59b6465ab0c4066aff04e5faad3378b",
+      "expected": {
+        "resharp": 8776,
+        "rust": 17260
+      }
+    },
+    {
+      "case": "resharp/02-monster/dictionary-unicode-case-ig",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 123942,
+      "ignore_case": true,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "e73f97aa693b6953c69575138881d35c032585aef247b91cc249b89575d42795",
+      "pattern_sha256": "a4923d74a906b21bc40b8db9e3c7ec88c59b6465ab0c4066aff04e5faad3378b",
+      "expected": {
+        "resharp": 8780,
+        "rust": 17267
+      }
+    },
+    {
+      "case": "resharp/02-monster/context-case-ig",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 89690,
+      "ignore_case": true,
+      "unicode": false,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "884edc8537e3fe6afa75772a628a259ee86cf05a819733ec26b444b41ed2e2c3",
+      "pattern_sha256": "e6e546aaa60117fe6b9033e10d3808bbdaac87318a79b6d3695bff57d5841688",
+      "expected": {
+        "resharp": 84364,
+        "rust": 84364
+      }
+    },
+    {
+      "case": "resharp/02-monster/context-unicode-case-ig",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 123942,
+      "ignore_case": true,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "e73f97aa693b6953c69575138881d35c032585aef247b91cc249b89575d42795",
+      "pattern_sha256": "f8066236a97975863123e6f8766ed860943cc893e79e89f2092ce39f6725d3f6",
+      "expected": {
+        "resharp": 26001,
+        "rust": 47260
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-2",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "2cd9caf75599bc44d9e245670dcc64170cc11ba1580cdab048b78eaed275e52c",
+      "expected": {
+        "resharp": 1343073,
+        "rust": 1387005
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-3",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "937eba57056205574c190d6082536d75f19c4796353679a2bbd4fe18a8becbc7",
+      "expected": {
+        "resharp": 1202243,
+        "rust": 1242520
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-5",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "4731bb130b85939030f036c79bef664310465d3eb373f9bab4ac57474ddaa2fa",
+      "expected": {
+        "resharp": 1002787,
+        "rust": 1036575
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-5-loop",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "d284a9df2ac4ec3aed3afe0960ab8c48ec7bfcc09ef70c754d66da34143235fb",
+      "expected": {
+        "resharp": 1002787,
+        "rust": 1036575
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-5-concat",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "24e8ad84d185e727d0f2f9effe4fd61512a21b9ecd9ae725f50d9a3bd2a07e3c",
+      "expected": {
+        "resharp": 21980,
+        "rust": 22165
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-5-unicode-char",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "ebc73c9f37588a2235387db60f82a9e59cadafe2573538f4c9ebcc340f6c0185",
+      "expected": {
+        "resharp": 318846,
+        "rust": 327297
+      }
+    },
+    {
+      "case": "resharp/07-long-matches/skip-5-unicode-set",
+      "stage": 5,
+      "model": "count-spans",
+      "bytes": 1564357,
+      "ignore_case": false,
+      "unicode": true,
+      "jni": "java",
+      "supported": true,
+      "input_sha256": "7e36cc54661b51f84a420d3c051e886962acc3297dd44fb692736d63cb54c10d",
+      "pattern_sha256": "b2e3c5c7c704a52f79295b731d73e13aef867e7c5afa8de3da2c79d74c4e2c67",
+      "expected": {
+        "resharp": 585031,
+        "rust": 596175
+      }
+    }
+  ]
+}
