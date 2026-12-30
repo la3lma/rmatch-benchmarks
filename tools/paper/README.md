@@ -28,6 +28,12 @@ The extensions are a subset. We left out other families, including ones
 that need intersection, complement or lookarounds. Every selected case
 stays in the results even if a runner cannot complete it.
 
+[Russian subtitle diagnostic](russian/README.md) · The four literal searches
+on Russian text already run in the suite. Three further searches depend on
+Unicode word boundaries or letter categories. The separate Java adapter
+charges character classification on every scan and checks every span.
+Its timings stay outside the paper scores.
+
 ## Which code runs?
 
 | Engine | Measured search |
