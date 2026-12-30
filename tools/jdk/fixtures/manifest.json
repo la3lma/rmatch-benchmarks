@@ -1,0 +1,301 @@
+{
+  "binary_contract": "Sorted zero-based unsigned 32-bit big-endian tuples, no header.",
+  "cases": {
+    "gitleaks": {
+      "bytes": 7371890,
+      "bytes_excluding_lf": 7132152,
+      "count": 14,
+      "description": "Full published Rust tools fixture, split only on LF and exclude non-ASCII records. Keep all other bytes and empty records. Content regexes only.",
+      "excluded_non_ascii_records": 225,
+      "expected_pairs": [
+        [
+          66163,
+          77
+        ],
+        [
+          66214,
+          77
+        ],
+        [
+          73267,
+          77
+        ],
+        [
+          73275,
+          77
+        ],
+        [
+          73480,
+          77
+        ],
+        [
+          147593,
+          199
+        ],
+        [
+          147602,
+          199
+        ],
+        [
+          147611,
+          199
+        ],
+        [
+          147620,
+          199
+        ],
+        [
+          147629,
+          199
+        ],
+        [
+          147640,
+          199
+        ],
+        [
+          179978,
+          199
+        ],
+        [
+          196329,
+          77
+        ],
+        [
+          200917,
+          199
+        ]
+      ],
+      "files": {
+        "gold.count": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
+        "gold.sha": "fe0b3790a58f41a2b1db0149f25ef919056f0a0ff30b41cb67562d9f06138fbd",
+        "input.txt": "1ed9477fcb6abd7e28b8c691fb8346df98ac10319bb50d5d8c7e36d78c00ee49",
+        "names.txt": "4a9f11a07c00664f88e9d3ad63bae4ceb9e22600a9789006a3b3770b43880faf",
+        "patterns-java.txt": "84920b3b7c45f6a02ec6244a9de4fe6dc3abd60e9793c7b79680033645f58a94",
+        "patterns.txt": "a8fc2c16e14af94486bf1b9321326d6eb13cfd463f96046704425ebec0ee40ac"
+      },
+      "format": "record,rule (one hit per record and registration)",
+      "gold_sha256": "f94300ff1e09e1398d98e0e7ba82379bc72bc3d8b273715046b5ec695fcab9f0",
+      "patterns": 221,
+      "records": 239738,
+      "unique_patterns": 220
+    },
+    "gitleaks-sample": {
+      "bytes": 230763,
+      "bytes_excluding_lf": 223257,
+      "count": 14,
+      "deliberately_enriched": true,
+      "description": "Hit-enriched contingency only. Every 32nd filtered record from index 0 plus all matching records, deduplicated by row index in source order. Do not extrapolate throughput to the full set.",
+      "expected_pairs": [
+        [
+          2068,
+          77
+        ],
+        [
+          2071,
+          77
+        ],
+        [
+          2292,
+          77
+        ],
+        [
+          2293,
+          77
+        ],
+        [
+          2301,
+          77
+        ],
+        [
+          4618,
+          199
+        ],
+        [
+          4619,
+          199
+        ],
+        [
+          4620,
+          199
+        ],
+        [
+          4622,
+          199
+        ],
+        [
+          4623,
+          199
+        ],
+        [
+          4624,
+          199
+        ],
+        [
+          5636,
+          199
+        ],
+        [
+          6148,
+          77
+        ],
+        [
+          6292,
+          199
+        ]
+      ],
+      "extra_hit_records": 14,
+      "files": {
+        "gold.count": "9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25",
+        "gold.sha": "f7428d70ca1e4429f1a2fa6ad1786d6019fbd7cf0581ce015ca15a4822f68007",
+        "input.txt": "59b15ed9545e50d2693ae130cac364e9fd9482d42bcfa3e4a99fe5dc61b0b302",
+        "names.txt": "4a9f11a07c00664f88e9d3ad63bae4ceb9e22600a9789006a3b3770b43880faf",
+        "patterns-java.txt": "84920b3b7c45f6a02ec6244a9de4fe6dc3abd60e9793c7b79680033645f58a94",
+        "patterns.txt": "a8fc2c16e14af94486bf1b9321326d6eb13cfd463f96046704425ebec0ee40ac"
+      },
+      "format": "record,rule (one hit per record and registration)",
+      "gold_sha256": "9d358ddf2e396fb5f6b77d5111a3b7c7c9de32005a7f34309cf9fccd65fa1acf",
+      "patterns": 221,
+      "records": 7506,
+      "unique_patterns": 220
+    },
+    "sanity-rules": {
+      "bytes": 649,
+      "bytes_excluding_lf": 638,
+      "count": 8,
+      "description": "Synthetic. Includes positive and negative checks for both translated expressions, repeated hits, duplicate rule bodies, CR and empty records.",
+      "expected_pairs": [
+        [
+          2,
+          7
+        ],
+        [
+          4,
+          117
+        ],
+        [
+          6,
+          26
+        ],
+        [
+          6,
+          27
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          117
+        ],
+        [
+          8,
+          77
+        ],
+        [
+          9,
+          199
+        ]
+      ],
+      "files": {
+        "gold.count": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+        "gold.sha": "09ba385ec3d2160743a37b151591ae73c99497129db3c0b253ff6938501f6930",
+        "input.txt": "e77d46a0fc09354f3efa8f2627f6a7f46a02d7aaa2b978dbd37c87daae031f0a",
+        "names.txt": "4a9f11a07c00664f88e9d3ad63bae4ceb9e22600a9789006a3b3770b43880faf",
+        "patterns-java.txt": "84920b3b7c45f6a02ec6244a9de4fe6dc3abd60e9793c7b79680033645f58a94",
+        "patterns.txt": "a8fc2c16e14af94486bf1b9321326d6eb13cfd463f96046704425ebec0ee40ac"
+      },
+      "format": "record,rule (one hit per record and registration)",
+      "gold_sha256": "bfdd2b07f8b540ab648e9fe25dd08f62ef5aedfe979cb255ee884e7892006e50",
+      "patterns": 221,
+      "records": 11,
+      "unique_patterns": 220
+    },
+    "sanity-words": {
+      "bytes": 35,
+      "count": 29,
+      "description": "Synthetic. Includes self-overlap, duplicate registrations, CRLF and supplementary code points.",
+      "files": {
+        "gold.count": "3840bc236ee03aacbb1ef7d5108ddfa347c59f10b68d4174affbb53140f31273",
+        "gold.sha": "3bed5b6a45eb33c4507d9b2739fcaf51aea7f7574fbf8ddc78cb915e02d887b2",
+        "input.txt": "2644c05e7ee85e73420850afe7c2a069680e5922c258e814a92eb105ab832226",
+        "names.txt": "39ff50d097eb7ea01590c4c492c2ecac836c45041880ff0ea6d6296fbf089b9e",
+        "patterns.txt": "39ff50d097eb7ea01590c4c492c2ecac836c45041880ff0ea6d6296fbf089b9e"
+      },
+      "format": "rule,start,end (all overlapping, half-open UTF-16 spans)",
+      "gold_sha256": "772e6281b33825e742e7ef164e31a2f3edbbba1c4adc50d2b6b38ec93927cfda",
+      "patterns": 6,
+      "unique_patterns": 5
+    },
+    "wuthering-10k": {
+      "bytes": 675259,
+      "count": 164429,
+      "description": "First N sorted distinct ASCII dictionary literals, case sensitive. Search the complete book verbatim, including line endings.",
+      "files": {
+        "gold.count": "276336661a321f784189f0b76a42249199427acf5cb69ccae2bbccc508e0d957",
+        "gold.sha": "a22b0b261df97e01f43821551744a6d6e76a392a5cfccfa5f1bc6bb11b3d8763",
+        "input.txt": "44ea6e83ae3cd1ee15262e07344611910ecfd7dbfd6524b977e9f0f5af9cf260",
+        "names.txt": "9c2301a38381044fa28b0d525ffce1b83be458fd767bc0db1463abf711fa58a7",
+        "patterns.txt": "9c2301a38381044fa28b0d525ffce1b83be458fd767bc0db1463abf711fa58a7"
+      },
+      "format": "rule,start,end (all overlapping, half-open UTF-16 spans)",
+      "gold_sha256": "fc22525fb9d270c8c338a61d3c5c4c002755b722df97120dd0a25f4d432ba15b",
+      "original_event_sha256": "0ee089e2bfc8f0d8a01257b956042e22566474381c7ea8d07e3663255572eb26",
+      "original_patterns_tsv_sha256": "2c9ec794681da7339bdef1e3d58b6f04df2e4bd652756938839fcbd903d88bf9",
+      "patterns": 10000,
+      "unique_patterns": 10000
+    },
+    "wuthering-1k": {
+      "bytes": 675259,
+      "count": 9073,
+      "description": "First N sorted distinct ASCII dictionary literals, case sensitive. Search the complete book verbatim, including line endings.",
+      "files": {
+        "gold.count": "639dfc8941ed31cb856d488516cc8e5d44d64fe18741cd472ad12a5bc81147d4",
+        "gold.sha": "ffba284e2ba23e6f7694b4f9aba3686056a8250080035b4fe75eca1356fc72df",
+        "input.txt": "44ea6e83ae3cd1ee15262e07344611910ecfd7dbfd6524b977e9f0f5af9cf260",
+        "names.txt": "4202977e5565771e7ad1df7eb3bb70b1ce7c3af5b2a04964b87a52a3a97dfebf",
+        "patterns.txt": "4202977e5565771e7ad1df7eb3bb70b1ce7c3af5b2a04964b87a52a3a97dfebf"
+      },
+      "format": "rule,start,end (all overlapping, half-open UTF-16 spans)",
+      "gold_sha256": "8680a50fb165ec822c6d0ee820234631082ec6abf7aba1b7a9a28b3ec697b787",
+      "original_event_sha256": "7e1194ccbe750f001c214503daff73157e7e4bf40327d53952674784fe03b560",
+      "original_patterns_tsv_sha256": "4b182a3412e6543542e1d9d09eff1e00c9ca31a19bdb6721376135cbdbe7a17c",
+      "patterns": 1000,
+      "unique_patterns": 1000
+    }
+  },
+  "dictionary_names": "The literal itself, case and spaces preserved, one per registration.",
+  "java_adaptations": {
+    "117": "34 unused (?P<name> groups become (?:. No group reads or backreferences.",
+    "7": "POSIX [:alnum:] inside brackets becomes A-Za-z0-9 for ASCII."
+  },
+  "preparation_sha256": "61cf79054a319099ee320381dec7416901dd8c9d88ba80ceda0ece307f830cbd",
+  "rule_names": "Gitleaks v8.30.1 TOML IDs in order. Skip only pkcs12-file, a path-only rule.",
+  "sources": {
+    "book": {
+      "bytes": 675259,
+      "sha256": "44ea6e83ae3cd1ee15262e07344611910ecfd7dbfd6524b977e9f0f5af9cf260",
+      "url": "https://raw.githubusercontent.com/la3lma/rmatch/b59894d73e90caf917bc723bce73ac2012ab6f35/rmatch-tester/corpus/wuthr10.txt"
+    },
+    "jar": {
+      "bytes": 215175,
+      "sha256": "eb2e44e70b2719abd9b7aeafa899e1996a81636dc03c7b49298397307c1758ec",
+      "url": "https://repo.maven.apache.org/maven2/no/rmz/rmatch/3.0.0-RC2/rmatch-3.0.0-RC2.jar"
+    },
+    "rust": {
+      "bytes": 7384531,
+      "sha256": "7d43cc8dfd053b083b809bd7ce7d4a074f2fd24a6b7ec38908b3966f3324fa36",
+      "url": "https://raw.githubusercontent.com/BurntSushi/rebar/463d00f31887e84c38467805b9e3122c314b9521/benchmarks/haystacks/rust-src-tools-3b0d4813.txt"
+    },
+    "toml": {
+      "bytes": 97731,
+      "sha256": "e163e53b9e7e8a8511e77271e2b323ed057759542a6d988258afe3a1fa329caf",
+      "url": "https://raw.githubusercontent.com/gitleaks/gitleaks/v8.30.1/config/gitleaks.toml"
+    },
+    "vocab": {
+      "bytes": 85584,
+      "sha256": "103cd748390b7407ab75284ef6f72c334b4e78d7ae9148e11aa0e8a23287895b",
+      "url": "https://raw.githubusercontent.com/la3lma/rmatch/b59894d73e90caf917bc723bce73ac2012ab6f35/rmatch-tester/corpus/real-words-in-wuthering-heights.txt"
+    }
+  }
+}
