@@ -11,6 +11,14 @@ Can you make your engine faster while returning the same matches?
 or [send a pull request](CONTRIBUTING.md). We can repeat promising changes on
 both machines.
 
+## How much does a loop over Java patterns cost?
+
+[Run the JDK comparison](tools/jdk/README.md) with one precompiled `Pattern`
+per rule and pure Java rmatch 3.0.0-RC2. Return every matching rule ID for
+each line of Rust source, or every overlapping word span in *Wuthering Heights*.
+Check [the setup and scan times](https://la3lma.github.io/rmatch-performance-measurements/#jdk-rc2)
+before drawing conclusions about a short job.
+
 ## Try the RE# paper workloads
 
 [Run the separate Rebar comparison](tools/paper/README.md) on the original
